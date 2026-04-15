@@ -1,0 +1,58 @@
+giải pháp 1:Constructor Injection
+
+@Service
+public class NotificationService {
+
+    private final EmailSender emailSender;
+    private final SmsSender smsSender;
+
+    public NotificationService(EmailSender emailSender, SmsSender smsSender) {
+        this.emailSender = emailSender;
+        this.smsSender = smsSender;
+    }
+
+    public void notifyUser(String message) {
+        emailSender.send(message);
+        smsSender.send(message);
+    }
+}
+
+Giải pháp 2: Field Injection
+
+@Service
+public class NotificationService {
+
+    @Autowired
+    private EmailSender emailSender;
+
+    @Autowired
+    private SmsSender smsSender;
+
+    public void notifyUser(String message) {
+        emailSender.send(message);
+        smsSender.send(message);
+    }
+}
+
+
+so sánh:
+Constructor Injection
+-Bắt buộc có đủ dependency
+-dễ test
+-độ an toàn cao
+-có thể final
+
+Field Injection:
+-có thể thiếu depandency
+-có thể null
+-khó test
+-không thể final
+
+
+trường hợp SMS bị lỗi mạng thì
+smsSender.send(message); // crash luôn
+
+tốn lại chọn
+Constructor Injection là giải pháp tối ưu vì đảm bảo tất cả dependency được cung cấp đầy đủ
+ngay khi khởi tạo object, giúp tăng độ an toàn, dễ kiểm thử và tuân thủ nguyên lý thiết kế tốt.
+Trong khi đó, Field Injection tuy ngắn gọn nhưng tiềm ẩn rủi ro về null và khó kiểm soát.

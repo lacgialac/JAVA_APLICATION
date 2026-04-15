@@ -1,0 +1,11 @@
+đây là đoạn code sai:
+public RechargeService() {
+    // Lỗi: Tự khởi tạo thủ công (Hard-code dependency)
+    this.gateway = new InternalPaymentGateway();
+}
+
+RechargeService tự tạo đối tượng phụ thuộc (InternalPaymentGateway) -> vi phamnj nguyên tắc ioc
+
+vì Trước khi dùng IoC:
+   Class tự kiểm soát việc tạo dependency
+   Phụ thuộc bị hard-code

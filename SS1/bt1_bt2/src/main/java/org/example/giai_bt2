@@ -1,0 +1,12 @@
+đoạn lỗi là đây
+@Component
+public class PlaySession {
+    private double playTime = 0;
+}
+
+do bean này không khai báo scope nên Spring nó mặc định dùng Singleon á
+mà Sing leon chir tạo 1 instant duy nhất có nghĩa là cả 1 hệ thống đơn dùng chung 1 object dù có tạo mới bao nhiêu cái nhưng thật ra vẫn đang dùng chung
+
+sửa lại ta dùng
+@Scope("prototype") để chuyển Spring về protype
+mỗi lần sử dụng nó sẽ tọa 1 object mới hoàn toàn 
